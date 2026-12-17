@@ -186,6 +186,23 @@
     box-shadow:0 6px 14px -6px rgba(166,30,77,.6);
   }
   @keyframes msgFloat{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+  /* tiny photo pop-ups on heart taps */
+  .heartphoto{
+    position:absolute;z-index:4;pointer-events:none;
+    width:var(--pw,76px);height:var(--ph,92px);box-sizing:border-box;
+    padding:4px 4px 14px;background:#fff;border-radius:6px;
+    box-shadow:0 8px 18px -6px rgba(166,30,77,.55),0 0 0 1px rgba(214,51,108,.12);
+    transform:translate(-50%,-50%) rotate(var(--rot,0deg));
+    animation:photoPop 1.6s ease forwards;
+  }
+  .heartphoto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+  @keyframes photoPop{
+    0%{opacity:0;transform:translate(-50%,-30%) scale(.3) rotate(var(--rot,0deg))}
+    16%{opacity:1;transform:translate(-50%,-52%) scale(1.08) rotate(var(--rot,0deg))}
+    28%{transform:translate(-50%,-50%) scale(1) rotate(var(--rot,0deg))}
+    72%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-95%) scale(.94) rotate(var(--rot,0deg))}
+  }
   #gameOverlay{
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
     background:rgba(255,240,246,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
@@ -540,6 +557,54 @@ yesBtn.addEventListener("click", () => {
   const timerEl = document.getElementById("gameTimer");
   const game = document.getElementById("game");
   const locked = document.getElementById("lockedContent");
+  // tiny pictures of her, shown one per heart tap (cycled in order)
+  const PHOTOS = [
+    "photos/brooklyn-01.jpg", "photos/brooklyn-02.jpg", "photos/brooklyn-03.jpg",
+    "photos/brooklyn-04.jpg", "photos/brooklyn-05.jpg", "photos/brooklyn-06.jpg",
+    "photos/brooklyn-07.jpg", "photos/brooklyn-08.jpg", "photos/brooklyn-09.jpg",
+    "photos/brooklyn-10.jpg", "photos/brooklyn-11.jpg"
+  ];
+  PHOTOS.forEach(src => { const im = new Image(); im.src = src; });
+  let photoIdx = 0, photoSide = 1;
+
+  function showPhoto(x, y){
+    const wrap = document.createElement("span");
+    wrap.className = "heartphoto";
+    wrap.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.src = PHOTOS[photoIdx % PHOTOS.length];
+    img.alt = "";
+    img.decoding = "async";
+    wrap.appendChild(img);
+    const tilt = (photoIdx % 2 ? -1 : 1) * (5 + (photoIdx % 3) * 2);
+    photoIdx++;
+    const W = field.clientWidth, H = field.clientHeight;
+    const pw = W < 360 ? 68 : 76, ph = Math.round(pw * 1.2);
+    wrap.style.setProperty("--pw", pw + "px");
+    wrap.style.setProperty("--ph", ph + "px");
+    wrap.style.setProperty("--rot", tilt + "deg");
+    // sit just below the tapped heart (the sweet message floats upward from it);
+    // if there is no room below, go beside the heart, alternating sides
+    let px = x, py = y + 29 + ph / 2 + 4;
+    if (py > H - ph / 2 - 4){
+      let side = photoSide; photoSide = -photoSide;
+      const off = 29 + pw / 2 + 6;
+      px = x + side * off;
+      if (px < pw / 2 + 4 || px > W - pw / 2 - 4) px = x - side * off;
+      if (px < pw / 2 + 4 || px > W - pw / 2 - 4){ px = x; py = y - 29 - ph / 2 - 4; }
+      else py = y + 10;
+    }
+    px = Math.max(pw / 2 + 4, Math.min(W - pw / 2 - 4, px));
+    py = Math.max(ph / 2 + 4, Math.min(H - ph / 2 - 4, py));
+    wrap.style.left = px + "px";
+    wrap.style.top = py + "px";
+    // keep at most 2 photos on screen so hearts stay easy to see
+    const old = field.querySelectorAll(".heartphoto");
+    for (let i = 0; i <= old.length - 2; i++) old[i].remove();
+    field.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 1600);
+  }
+
   const HEARTS = ["💗","💖","💕","❤️","💘"];
   let caught = 0, running = false, endsAt = 0, ticker = null, unlocked = false;
 
@@ -572,6 +637,7 @@ yesBtn.addEventListener("click", () => {
       caught++;
       setCount();
       showMsg(x + S/2, y + S/2);
+      showPhoto(x + S/2, y + S/2);
       h.classList.add("hit");
       setTimeout(() => h.remove(), 300);
       if (caught >= GOAL) { win(); return; }
@@ -600,7 +666,7 @@ yesBtn.addEventListener("click", () => {
 
   function start(){
     caught = 0; setCount();
-    field.querySelectorAll(".tapheart,.heartmsg").forEach(e => e.remove());
+    field.querySelectorAll(".tapheart,.heartmsg,.heartphoto").forEach(e => e.remove());
     overlay.classList.add("hidden");
     running = true;
     endsAt = performance.now() + SECONDS * 1000;
