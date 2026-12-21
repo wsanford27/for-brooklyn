@@ -395,6 +395,67 @@
   .cert{margin-top:12px;padding:14px 14px 12px}
   .cert-since{white-space:nowrap;font-size:16px}
   @media (max-height:760px){ #celebrate.show .big-heart{font-size:44px} }
+
+  /* ===== sunflower & Top Gun touches ===== */
+  .sf-accent{position:absolute;width:30px;height:30px;pointer-events:none;z-index:4;
+             filter:drop-shadow(0 2px 3px rgba(140,90,10,.22));opacity:.95}
+  .sf-accent svg{display:block;width:100%;height:100%}
+  .polaroids{position:relative}
+  .polaroids .sf-tl{left:-7px;top:-9px;transform:rotate(-18deg)}
+  .polaroids .sf-tr{right:-7px;top:44%;transform:rotate(18deg) scale(.8)}
+  .polaroids .sf-bl{left:-7px;top:44%;transform:rotate(-30deg) scale(.8)}
+  .polaroids .sf-br{right:8px;bottom:-8px;transform:rotate(30deg) scale(.7)}
+  .cert .sf-accent{width:26px;height:26px;z-index:2}
+  .cert .sf-tl{left:-5px;top:-7px;transform:rotate(-20deg)}
+  .cert .sf-tr{right:-5px;top:-7px;transform:rotate(20deg)}
+  .cert .sf-bl{left:-5px;bottom:-7px;transform:rotate(-35deg) scale(.8)}
+  .cert .sf-br{right:-5px;bottom:-7px;transform:rotate(35deg) scale(.8)}
+
+  /* bouquet */
+  .bouquet-stage{position:relative;height:196px;margin:10px 0 0;border-radius:16px;overflow:hidden;
+                 background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,243,214,.45))}
+  .bouquet-empty{position:absolute;left:0;right:0;top:42%;margin:0;text-align:center;font-family:var(--serif);font-style:italic;
+                 font-size:16px;color:#a0784a;opacity:.8;transition:opacity .4s ease;pointer-events:none}
+  .bouquet-stage.has .bouquet-empty{opacity:0}
+  .sf-bloom{position:absolute;bottom:22px;width:64px;height:150px;margin-left:-32px;transform-origin:50% 100%;
+            animation:bloomIn .8s cubic-bezier(.2,.9,.3,1.25) both}
+  .sf-bloom svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;
+                animation:sway 3.6s ease-in-out infinite alternate;animation-delay:var(--sd,0s)}
+  @keyframes bloomIn{0%{transform:scale(.1) rotate(var(--tilt,0deg));opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(var(--tilt,0deg));opacity:1}}
+  @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+  .bouquet-wrap{position:absolute;left:50%;bottom:0;width:120px;height:52px;margin-left:-60px;z-index:20;
+                background:linear-gradient(180deg,#ffd9e6,#f7a8c4);border-radius:6px 6px 34px 34px;
+                clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);
+                box-shadow:inset 0 4px 8px rgba(255,255,255,.5)}
+  .bouquet-wrap::after{content:"🎀";position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:20px}
+  .bouquet-note{min-height:50px;margin:12px 0 0;padding:11px 14px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+            background:rgba(255,255,255,.8);border:1px dashed rgba(214,51,108,.3);
+            font-family:var(--serif);font-style:italic;font-size:18.5px;line-height:1.35;color:#6a2a48;
+            transition:transform .3s ease, opacity .3s ease}
+  .bouquet-note.swap{transform:scale(.94) translateY(4px);opacity:.15}
+  .bouquet-note.done{background:#fffaf0;border-color:rgba(214,158,46,.45);color:#8a5a12;font-family:var(--script);font-style:normal;font-size:25px}
+  .bouquet-card .cute-btn{background:linear-gradient(135deg,#ffb938,#f08a1d);box-shadow:0 10px 22px -8px rgba(214,130,20,.65)}
+  .bouquet-card .cute-btn.again{background:linear-gradient(135deg,#ff8fb4,#d6336c);box-shadow:0 10px 22px -8px rgba(214,51,108,.7)}
+
+  /* certificate callsign badge */
+  .cert-callsign{display:inline-block;margin:7px 0 0;padding:4px 12px;border-radius:999px;white-space:nowrap;
+                 font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#7a4a12;
+                 background:linear-gradient(135deg,#fff6dc,#ffe7b0);border:1px solid rgba(200,140,40,.45);
+                 box-shadow:0 3px 8px -5px rgba(140,90,10,.5)}
+  .cert-row{margin-top:8px}
+  .cert-keep{margin-top:8px}
+
+  /* jet flyby */
+  #jetFlyby{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:0;height:0;opacity:0}
+  #jetFlyby.go{opacity:1}
+  #jetFlyby .jet{position:absolute;left:-22px;top:-22px;font-size:40px;line-height:44px;display:block;
+                 filter:drop-shadow(0 4px 6px rgba(74,29,51,.25))}
+  #jetFlyby .trail{position:absolute;right:14px;top:-3px;width:150px;height:6px;border-radius:999px;
+                 background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95));filter:blur(.4px)}
+  #jetFlyby .trail2{position:absolute;right:14px;top:6px;width:110px;height:3px;border-radius:999px;
+                 background:linear-gradient(90deg,rgba(255,214,231,0),rgba(255,190,215,.9))}
+  .jet-heart{position:fixed;z-index:69;pointer-events:none;font-size:16px;animation:jetHeart 1.3s ease-out forwards}
+  @keyframes jetHeart{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}20%{opacity:.95}100%{opacity:0;transform:translate(-50%,calc(-50% + 26px)) scale(1)}}
 </style>
 </head>
 <body>
@@ -499,6 +560,19 @@
         <div class="like-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
       </div>
 
+      <!-- NEW: tap-to-bloom sunflower bouquet -->
+      <div class="cute bouquet-card" id="bouquetCard">
+        <p class="cute-title" data-t="bouquetLabel"></p>
+        <p class="cute-sub" data-t="bouquetSub"></p>
+        <div class="bouquet-stage" id="bouquetStage" aria-hidden="true">
+          <p class="bouquet-empty" data-t="bouquetEmpty"></p>
+          <div class="bouquet-wrap"></div>
+        </div>
+        <p class="bouquet-note" id="bouquetNote" aria-live="polite" data-t="bouquetHint"></p>
+        <button class="cute-btn" id="bloomBtn" type="button" data-t="bouquetButton"></button>
+        <span class="cute-count" id="bouquetCount" aria-live="polite"></span>
+      </div>
+
       <p class="message" data-t="message"></p>
 
       <h2 class="question" data-t="question"></h2>
@@ -522,6 +596,7 @@
         <p class="cert-presented" data-t="certPresented"></p>
         <p class="cert-name" data-t="herName"></p>
         <p class="cert-line" data-t="certLine"></p>
+        <p class="cert-callsign" data-t="certCallsign"></p>
         <div class="cert-row">
           <div class="cert-seal" aria-hidden="true"><b>♥</b><span data-t="certSeal"></span></div>
           <div class="cert-meta">
@@ -613,6 +688,7 @@ const TEXT = {
     "Go on a late-night drive with our favorite songs",
     "Hold your hand like I've been waiting to",
     "Make up for every mile between us",
+    "Top Gun movie night together ✈️",
   ],
   bucketProgress: "{n} / {total} planned 💕",
   bucketDone:     "All of them, gorgeous. I can't wait for every single one 💕",
@@ -639,6 +715,28 @@ const TEXT = {
   certSince:      "Official since {date}",
   certSigned:     "Signed, William ♥",
   certKeep:       "Screenshot this to keep forever, gorgeous 📸",
+
+  // ---- SUNFLOWER & TOP GUN TOUCHES (all editable) ----
+  bouquetLabel:   "A sunflower bouquet for you, gorgeous 🌻",
+  bouquetSub:     "Sunflowers, just like my sunshine 💛",
+  bouquetEmpty:   "Your bouquet starts here…",
+  bouquetHint:    "Tap below and watch it bloom, princess 🌻",
+  bouquetButton:  "Tap to bloom a sunflower 🌻",
+  bouquetAgain:   "Bloom them again 🌻",
+  bouquetDone:    "A whole bouquet just for you, Brooklyn 🌻💛",
+  bouquetNotes: [
+    "Picked this one for you, princess 🌻",
+    "You're my sunshine, gorgeous",
+    "One sunflower for every smile you've given me 💛",
+    "This one reminded me of you, Brooklyn",
+    "Bright, warm, and beautiful, just like you 🌻",
+    "For the girl who makes every day sunnier",
+    "Saving the prettiest one for you, princess",
+    "My favorite flower for my favorite person 💛",
+  ],
+
+  // Top Gun callsign badge on the Official Girlfriend certificate
+  certCallsign:   "Callsign: Princess ✈️ · Official Co-Pilot",
 };
 /* ============================================================ */
 
@@ -769,7 +867,7 @@ addEventListener("resize", () => {
 
 /* ---------- Yes! ---------- */
 function burstHearts(count){
-  const glyphs = ["💖","💗","💕","❤️","💘","🌸","✨"];
+  const glyphs = ["💖","💗","💕","❤️","💘","🌸","✨","🌻","🌻"];
   const cx = vw()/2, cy = vh()/2;
   for (let i=0;i<count;i++){
     const h = document.createElement("span");
@@ -796,7 +894,7 @@ function heartRain(){
   for (let i=0;i<18;i++){
     const s = document.createElement("span");
     s.className = "floaty";
-    s.textContent = ["💖","💗","💕","❤️"][i%4];
+    s.textContent = ["💖","💗","💕","❤️","🌻","💗"][i%6];
     s.style.left = Math.random()*100 + "vw";
     s.style.fontSize = (16 + Math.random()*20) + "px";
     s.style.setProperty("--o","0.85");
@@ -819,6 +917,7 @@ yesBtn.addEventListener("click", () => {
   burstHearts(70);
   setTimeout(() => burstHearts(40), 900);
   heartRain();
+  if (window.jetFlyby) window.jetFlyby();
   window.scrollTo(0,0);
 });
 </script>
@@ -1288,6 +1387,155 @@ yesBtn.addEventListener("click", () => {
       since.textContent = (TEXT.certSince || "Official since {date}").replace("{date}", d);
     }, true);
   }
+})();
+</script>
+
+<script>
+/* ---------- sunflower bouquet, accents & jet flyby ---------- */
+(function(){
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // decorative corner accents
+  const ACCENT = "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><g fill=\"#f6b21b\"><ellipse cx=\"20\" cy=\"8\" rx=\"4\" ry=\"7.5\"/><ellipse cx=\"20\" cy=\"32\" rx=\"4\" ry=\"7.5\"/><ellipse cx=\"8\" cy=\"20\" rx=\"7.5\" ry=\"4\"/><ellipse cx=\"32\" cy=\"20\" rx=\"7.5\" ry=\"4\"/><ellipse cx=\"11.5\" cy=\"11.5\" rx=\"4\" ry=\"7.5\" transform=\"rotate(-45 11.5 11.5)\"/><ellipse cx=\"28.5\" cy=\"28.5\" rx=\"4\" ry=\"7.5\" transform=\"rotate(-45 28.5 28.5)\"/><ellipse cx=\"28.5\" cy=\"11.5\" rx=\"4\" ry=\"7.5\" transform=\"rotate(45 28.5 11.5)\"/><ellipse cx=\"11.5\" cy=\"28.5\" rx=\"4\" ry=\"7.5\" transform=\"rotate(45 11.5 28.5)\"/></g><g fill=\"#ffd24d\"><ellipse cx=\"20\" cy=\"10\" rx=\"2.6\" ry=\"5.5\"/><ellipse cx=\"20\" cy=\"30\" rx=\"2.6\" ry=\"5.5\"/><ellipse cx=\"10\" cy=\"20\" rx=\"5.5\" ry=\"2.6\"/><ellipse cx=\"30\" cy=\"20\" rx=\"5.5\" ry=\"2.6\"/></g><circle cx=\"20\" cy=\"20\" r=\"7\" fill=\"#6b3a1e\"/><circle cx=\"20\" cy=\"20\" r=\"4.6\" fill=\"#4a2612\"/><circle cx=\"18.4\" cy=\"18.4\" r=\"1.3\" fill=\"#8a5530\"/></svg>";
+  function addAccents(el){
+    if (!el || el.querySelector(".sf-accent")) return;
+    ["sf-tl","sf-tr","sf-bl","sf-br"].filter(c => !(c === "sf-br" && el.id === "polaroids")).forEach(c => {
+      const s = document.createElement("span");
+      s.className = "sf-accent " + c;
+      s.setAttribute("aria-hidden", "true");
+      s.innerHTML = ACCENT;
+      el.appendChild(s);
+    });
+  }
+  addAccents(document.getElementById("polaroids"));
+  addAccents(document.getElementById("certificate"));
+
+  // one styled sunflower: golden petals, brown center, green stem + leaves
+  let uid = 0;
+  function sunflowerSVG(){
+    const id = "sf" + (++uid);
+    let petals = "", inner = "";
+    for (let i = 0; i < 14; i++){
+      const a = i * (360 / 14);
+      petals += '<ellipse cx="32" cy="13.5" rx="5.2" ry="12" transform="rotate(' + a + ' 32 32)" fill="url(#' + id + 'p)"/>';
+    }
+    for (let i = 0; i < 14; i++){
+      const a = i * (360 / 14) + 12.8;
+      inner += '<ellipse cx="32" cy="19" rx="3.6" ry="8" transform="rotate(' + a + ' 32 32)" fill="#ffd24d"/>';
+    }
+    return '<svg viewBox="0 0 64 150" aria-hidden="true">' +
+      '<defs><linearGradient id="' + id + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd85a"/><stop offset="1" stop-color="#f2a40f"/></linearGradient>' +
+      '<radialGradient id="' + id + 'c" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7a4526"/><stop offset=".6" stop-color="#5a3018"/><stop offset="1" stop-color="#3b1e0e"/></radialGradient></defs>' +
+      '<path d="M32 56 C31 90 33 120 32 150" stroke="#4f8f3a" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M32 104 C22 100 14 92 12 82 C22 84 30 92 32 104Z" fill="#5aa244"/>' +
+      '<path d="M32 118 C42 114 50 106 52 96 C42 98 34 106 32 118Z" fill="#4b9238"/>' +
+      '<g>' + petals + inner + '</g>' +
+      '<circle cx="32" cy="32" r="12.5" fill="url(#' + id + 'c)"/>' +
+      '<circle cx="32" cy="32" r="8.5" fill="none" stroke="#8a5530" stroke-width=".8" stroke-dasharray="1.2 1.6" opacity=".7"/>' +
+      '<circle cx="28.5" cy="28.5" r="2" fill="#9a6440" opacity=".55"/>' +
+      '</svg>';
+  }
+
+  const stage = document.getElementById("bouquetStage");
+  const btn = document.getElementById("bloomBtn");
+  if (stage && btn){
+    const note = document.getElementById("bouquetNote");
+    const countEl = document.getElementById("bouquetCount");
+    const notes = TEXT.bouquetNotes || [];
+    const MAX = Math.max(1, Math.min(9, notes.length || 8));
+    // [x%, tilt deg, scale, z] back row first, then front row
+    const SPOTS = [
+      [50, 0, 1.0, 3], [33, -14, .92, 2], [67, 14, .92, 2], [20, -26, .82, 1], [80, 26, .82, 1],
+      [41, -6, .8, 6], [59, 6, .8, 6], [27, -18, .72, 5], [73, 18, .72, 5]
+    ];
+    let n = 0, busy = false;
+    function setCount(){ countEl.textContent = n + " / " + MAX + " 🌻"; }
+    function swapNote(txt, done){
+      note.classList.add("swap");
+      setTimeout(() => {
+        note.textContent = txt;
+        note.classList.toggle("done", !!done);
+        note.classList.remove("swap");
+      }, reduce ? 0 : 180);
+    }
+    function reset(){
+      stage.querySelectorAll(".sf-bloom").forEach(b => b.remove());
+      stage.classList.remove("has");
+      n = 0; setCount();
+      note.classList.remove("done");
+      note.textContent = TEXT.bouquetHint;
+      btn.textContent = TEXT.bouquetButton;
+      btn.classList.remove("again");
+    }
+    btn.addEventListener("click", () => {
+      if (busy) return;
+      if (n >= MAX){ reset(); return; }
+      busy = true;
+      const s = SPOTS[n % SPOTS.length];
+      const b = document.createElement("span");
+      b.className = "sf-bloom";
+      b.style.left = s[0] + "%";
+      b.style.zIndex = s[3];
+      b.style.setProperty("--tilt", s[1] + "deg");
+      b.style.width = (64 * s[2]) + "px";
+      b.style.height = (150 * s[2]) + "px";
+      b.style.marginLeft = (-32 * s[2]) + "px";
+      b.style.setProperty("--sd", (-Math.random() * 3).toFixed(2) + "s");
+      b.innerHTML = sunflowerSVG();
+      stage.appendChild(b);
+      stage.classList.add("has");
+      n++;
+      setCount();
+      if (n >= MAX){
+        swapNote(TEXT.bouquetDone, true);
+        btn.textContent = TEXT.bouquetAgain;
+        btn.classList.add("again");
+      } else {
+        swapNote(notes[(n - 1) % notes.length] || "", false);
+      }
+      setTimeout(() => { busy = false; }, reduce ? 0 : 260);
+    });
+    setCount();
+  }
+
+  // jet flyby across the screen on Yes
+  window.jetFlyby = function(){
+    const old = document.getElementById("jetFlyby");
+    if (old) old.remove();
+    const j = document.createElement("div");
+    j.id = "jetFlyby";
+    j.setAttribute("aria-hidden", "true");
+    j.innerHTML = '<span class="trail"></span><span class="trail2"></span><span class="jet">✈️</span>';
+    document.body.appendChild(j);
+    const W = vw(), H = vh();
+    const y0 = H * 0.30, y1 = H * 0.12;
+    const x0 = -70, x1 = W + 90;
+    j.classList.add("go");
+    const dur = reduce ? 1200 : 2600;
+    const anim = j.animate([
+      { transform: "translate(" + x0 + "px," + y0 + "px) rotate(-14deg)" },
+      { transform: "translate(" + (W * .5) + "px," + ((y0 + y1) / 2 - 14) + "px) rotate(-12deg)", offset: .5 },
+      { transform: "translate(" + x1 + "px," + y1 + "px) rotate(-10deg)" }
+    ], { duration: dur, delay: 350, easing: "cubic-bezier(.35,.05,.6,.95)", fill: "both" });
+    // tiny hearts dropped along the flight path
+    if (!reduce){
+      const glyphs = ["💗","💕","🌻","💖"];
+      for (let k = 0; k < 12; k++){
+        setTimeout(() => {
+          const t = k / 11;
+          const h = document.createElement("span");
+          h.className = "jet-heart";
+          h.setAttribute("aria-hidden", "true");
+          h.textContent = glyphs[k % glyphs.length];
+          h.style.left = (x0 + (x1 - x0) * t - 26) + "px";
+          h.style.top = (y0 + (y1 - y0) * t + 8) + "px";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1400);
+        }, 350 + dur * (k / 11) + 120);
+      }
+    }
+    anim.onfinish = () => j.remove();
+  };
 })();
 </script>
 </body>
