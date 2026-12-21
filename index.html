@@ -30,7 +30,7 @@
       linear-gradient(160deg,#fff0f5 0%,#ffd1e3 45%,#f3c4e8 75%,#d8c4f5 100%);
     background-attachment:fixed;
     overflow-x:hidden;
-    display:flex; align-items:center; justify-content:center;
+    display:flex; align-items:center; align-items:safe center; justify-content:center;
     padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));
   }
   /* soft glowing orbs */
@@ -261,6 +261,140 @@
             transition:transform .35s ease, opacity .35s ease}
   .note-paper.swap{transform:scale(.94) translateY(4px);opacity:.2}
   .note-paper.opened{background:#fffdfd;box-shadow:0 8px 18px -12px rgba(166,30,77,.5)}
+
+  /* ===== shared style for the new cute features ===== */
+  .cute{
+    margin:6px 0 14px;padding:16px 12px 14px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,227,236,.55));
+    border:1px dashed rgba(214,51,108,.28);
+  }
+  .cute-title{font-family:var(--script);font-weight:400;font-size:28px;line-height:1.15;margin:0 0 4px;color:var(--rose)}
+  .cute-sub{font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.35;margin:0 4px;color:#6a2a48}
+  .cute-count{display:block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;color:#a0526f;margin-top:8px}
+
+  /* 1. countdown */
+  .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 2px 10px}
+  .cd-box{padding:9px 2px 7px;border-radius:14px;background:rgba(255,255,255,.82);
+          box-shadow:0 8px 18px -12px rgba(166,30,77,.55), inset 0 0 0 1px rgba(214,51,108,.1)}
+  .cd-num{display:block;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1;color:var(--rose-deep);font-variant-numeric:tabular-nums}
+  .cd-unit{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a0526f}
+  .cd-box.tick .cd-num{animation:cdTick .35s ease}
+  @keyframes cdTick{from{transform:translateY(-3px);opacity:.4}to{transform:none;opacity:1}}
+  .countdown.done .cd-grid{display:none}
+  .cd-done{display:none;font-family:var(--script);font-size:30px;color:var(--rose);margin:10px 0}
+  .countdown.done .cd-done{display:block}
+
+  /* 2. reason jar */
+  .jar-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:8px}
+  .jar{position:relative;width:118px;height:124px;margin:0 auto}
+  .jar-lid{position:absolute;left:14px;right:14px;top:0;height:16px;border-radius:6px 6px 4px 4px;
+           background:linear-gradient(180deg,#ff8fb4,#e64980);box-shadow:0 2px 4px rgba(166,30,77,.3), inset 0 2px 2px rgba(255,255,255,.4);z-index:3}
+  .jar-neck{position:absolute;left:22px;right:22px;top:14px;height:8px;background:rgba(255,255,255,.6);border-left:1.5px solid rgba(214,51,108,.25);border-right:1.5px solid rgba(214,51,108,.25);z-index:2}
+  .jar-body{position:absolute;left:4px;right:4px;top:20px;bottom:0;border-radius:14px 14px 26px 26px;
+            background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,214,231,.55));
+            border:1.5px solid rgba(214,51,108,.28);overflow:hidden;
+            box-shadow:inset 0 -10px 18px rgba(214,51,108,.08), 0 10px 20px -12px rgba(166,30,77,.5)}
+  .jar-body::before{content:"";position:absolute;left:10px;top:8px;width:8px;height:60px;border-radius:6px;background:rgba(255,255,255,.75)}
+  .jar-hearts{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:1px;padding:6px 8px 8px;font-size:19px;line-height:1.05}
+  .jar-label{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-3deg);padding:2px 10px;border-radius:4px;
+             background:#fff8fb;border:1px solid rgba(214,51,108,.25);font-family:var(--script);font-size:19px;color:var(--rose);white-space:nowrap;box-shadow:0 2px 4px rgba(166,30,77,.15)}
+  .jar.shake{animation:jarShake .5s ease}
+  @keyframes jarShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+  .jar-slip{position:absolute;left:50%;top:30px;z-index:4;font-size:20px;opacity:0;pointer-events:none;transform:translate(-50%,0)}
+  .jar.shake .jar-slip{animation:slipUp .7s ease forwards}
+  @keyframes slipUp{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-58px) rotate(12deg) scale(1)}}
+  .reason-paper{width:100%;min-height:62px;margin:12px 0 0;padding:12px 14px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+            background:rgba(255,255,255,.8);border:1px dashed rgba(214,51,108,.3);
+            font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35;color:#6a2a48;
+            transition:transform .3s ease, opacity .3s ease}
+  .reason-paper.swap{transform:scale(.92) translateY(6px);opacity:0}
+  .reason-paper.pop{animation:paperPop .45s cubic-bezier(.2,.9,.3,1.3) both}
+  @keyframes paperPop{from{transform:scale(.9);opacity:.2}to{transform:none;opacity:1}}
+  .reason-paper.opened{background:#fffdfd;box-shadow:0 8px 18px -12px rgba(166,30,77,.5)}
+  .cute-btn{margin-top:12px;font-size:16px;padding:12px 24px;background:linear-gradient(135deg,#ff5c93,#d6336c);color:#fff;
+            box-shadow:0 10px 22px -8px rgba(214,51,108,.7);touch-action:manipulation}
+  .cute-btn:active{transform:scale(.95)}
+
+  /* 3. bucket list */
+  .bucket-list{list-style:none;margin:12px 0 0;padding:0;text-align:left}
+  .bucket-item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 0 8px;border-radius:14px;
+               background:rgba(255,255,255,.78);box-shadow:0 6px 14px -12px rgba(166,30,77,.5);
+               cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+               transition:background .3s ease, transform .2s ease}
+  .bucket-item:active{transform:scale(.985)}
+  .bucket-item:focus-visible{outline:3px solid rgba(214,51,108,.35)}
+  .bucket-box{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(214,51,108,.45);
+              display:flex;align-items:center;justify-content:center;background:#fff;transition:background .3s ease, border-color .3s ease}
+  .bucket-box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+                  stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s ease .08s}
+  .bucket-text{position:relative;font-family:var(--serif);font-size:18px;line-height:1.3;color:#5a2540;transition:color .3s ease}
+
+  .bucket-item.checked{background:linear-gradient(135deg,#fff0f6,#ffe0ec)}
+  .bucket-item.checked .bucket-box{background:linear-gradient(135deg,#ff5c93,#d6336c);border-color:transparent;animation:boxPop .4s cubic-bezier(.2,.9,.3,1.5)}
+  .bucket-item.checked .bucket-box svg{stroke-dashoffset:0}
+  .bucket-item.checked .bucket-text{color:#a0526f;text-decoration:line-through;text-decoration-color:rgba(166,30,77,.55);text-decoration-thickness:1.5px}
+  @keyframes boxPop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+  .bucket-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.8);margin:12px 6px 0;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(214,51,108,.12)}
+  .bucket-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8fb4,#d6336c);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .bucket-progress{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;color:#a0526f;margin:8px 0 0}
+  .bucket-done{display:none;font-family:var(--script);font-size:26px;line-height:1.2;color:var(--rose);margin:6px 4px 0}
+  .bucket-done.show{display:block;animation:cardIn .6s ease both}
+
+  /* 4. like slider */
+  .like{position:relative;overflow:visible}
+  .like-value{font-family:var(--script);font-size:54px;line-height:1.05;margin:6px 0 2px;color:var(--rose);font-variant-numeric:tabular-nums;
+              transition:color .3s ease;display:inline-block}
+  .like-caption{min-height:24px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35;margin:0 4px 10px;color:#6a2a48}
+  .like-range-wrap{padding:6px 6px 0}
+  .like-range{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;margin:8px 0;outline:none;
+              background:linear-gradient(90deg,#ff5c93 0%,#d6336c var(--p,60%),rgba(255,255,255,.85) var(--p,60%));
+              box-shadow:inset 0 0 0 1px rgba(214,51,108,.18);touch-action:pan-y}
+  .like-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;border-radius:50%;cursor:pointer;
+              background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d6336c' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>") center/20px no-repeat;
+              border:3px solid #ffd1e3;box-shadow:0 6px 14px -4px rgba(166,30,77,.6)}
+  .like-range::-moz-range-thumb{width:32px;height:32px;border-radius:50%;cursor:pointer;background:#fff;border:3px solid #ff8fb4;box-shadow:0 6px 14px -4px rgba(166,30,77,.6)}
+  .like-range:focus-visible{box-shadow:0 0 0 3px rgba(214,51,108,.3)}
+  .like-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.1em;color:#a0526f;padding:0 2px}
+  .like.broken{animation:likeGlow 1.6s ease-in-out infinite;border-color:rgba(214,51,108,.5)}
+  @keyframes likeGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,92,147,0)}50%{box-shadow:0 0 0 6px rgba(255,92,147,.18), 0 0 28px rgba(255,92,147,.35)}}
+  .like.broken .like-value{color:var(--rose-deep);animation:infPulse 1.2s ease-in-out infinite;text-shadow:0 0 18px rgba(255,92,147,.55)}
+  @keyframes infPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .like.broken .like-caption{color:var(--rose-deep);font-weight:500}
+  .like-heart{position:absolute;bottom:40%;pointer-events:none;font-size:18px;animation:likeFloat 1.8s ease-out forwards;z-index:3}
+  @keyframes likeFloat{0%{opacity:0;transform:translateY(0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translateY(-150px) translateX(var(--dx,0px)) rotate(var(--r,0deg)) scale(1.1)}}
+
+  /* 5. official girlfriend certificate */
+  .cert{position:relative;margin:16px 0 0;padding:18px 14px 16px;border-radius:18px;text-align:center;
+        background:linear-gradient(160deg,#fffdfb,#fff3f7 60%,#fde8f1);
+        box-shadow:0 14px 30px -16px rgba(166,30,77,.55);
+        border:1px solid rgba(214,51,108,.25);animation:cardIn .9s .5s ease both}
+  .cert::before{content:"";position:absolute;inset:6px;border-radius:13px;border:1.5px solid rgba(214,51,108,.35);pointer-events:none}
+  .cert::after{content:"";position:absolute;inset:10px;border-radius:10px;border:1px dashed rgba(214,51,108,.25);pointer-events:none}
+  .cert > *{position:relative;z-index:1}
+  .cert-kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--rose-deep);opacity:.8;margin:2px 0 0}
+  .cert-title{font-family:var(--script);font-weight:400;font-size:36px;line-height:1.1;margin:2px 0 6px;color:var(--rose)}
+  .cert-presented{font-family:var(--serif);font-style:italic;font-size:15px;margin:0;color:#6a2a48}
+  .cert-name{font-family:var(--script);font-size:48px;line-height:1.05;margin:2px 0 0;color:var(--rose-deep)}
+  .cert-line{font-family:var(--serif);font-size:16px;line-height:1.35;margin:2px 10px 0;color:#5a2540}
+  .cert-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 12px 0}
+  .cert-seal{flex:0 0 62px;width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+             background:radial-gradient(circle at 35% 30%, #ff6b9a, #c2185b 72%);color:#fff;
+             border:3px double rgba(255,255,255,.85);transform:rotate(-10deg);
+             box-shadow:0 6px 14px -4px rgba(166,30,77,.6), inset 0 -3px 6px rgba(0,0,0,.12), inset 0 3px 5px rgba(255,255,255,.3)}
+  .cert-seal b{font-size:20px;line-height:1;font-weight:400}
+  .cert-seal span{font-family:var(--sans);font-size:7.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:2px;padding:0 4px;line-height:1.1}
+  .cert-meta{flex:1;text-align:left}
+  .cert-since{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:0;color:var(--rose-deep)}
+  .cert-signed{font-family:var(--script);font-size:26px;line-height:1.1;margin:2px 0 0;color:var(--rose)}
+  .cert-keep{font-family:var(--sans);font-size:12px;font-weight:600;margin:10px 0 0;color:#a0526f}
+  #celebrate.show .yes-msg{margin-bottom:10px}
+  #celebrate.show .big-heart{font-size:50px}
+  #celebrate.show .yes-title{font-size:50px;margin:2px 0 6px}
+  #celebrate.show .yes-msg{font-size:19px;line-height:1.42}
+  #celebrate.show .yes-sign{font-size:28px;margin-top:2px}
+  .cert{margin-top:12px;padding:14px 14px 12px}
+  .cert-since{white-space:nowrap;font-size:16px}
+  @media (max-height:760px){ #celebrate.show .big-heart{font-size:44px} }
 </style>
 </head>
 <body>
@@ -295,8 +429,6 @@
 
       <div id="lockedContent" class="locked">
       <p id="unlockNote" data-t="unlockNote"></p>
-      <p class="message" data-t="message"></p>
-
       <div class="polaroids" id="polaroids">
         <div class="pol-stack" id="polStack" role="button" tabindex="0" aria-label="Tap for another picture">
           <span class="pol-tape" aria-hidden="true"></span>
@@ -318,6 +450,57 @@
         <p class="note-paper" id="notePaper" aria-live="polite" data-t="notesHint"></p>
       </div>
 
+      <!-- NEW: live countdown to prom -->
+      <div class="cute countdown" id="countdown">
+        <p class="cute-title" data-t="countdownLabel"></p>
+        <div class="cd-grid" role="timer" aria-live="off">
+          <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit" data-t="cdDaysLabel"></span></div>
+          <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-unit" data-t="cdHoursLabel"></span></div>
+          <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-unit" data-t="cdMinsLabel"></span></div>
+          <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><span class="cd-unit" data-t="cdSecsLabel"></span></div>
+        </div>
+        <p class="cd-done" data-t="countdownDone"></p>
+        <p class="cute-sub" data-t="countdownSub"></p>
+      </div>
+
+      <!-- NEW: jar of reasons -->
+      <div class="cute jar-card" id="reasonJar">
+        <p class="cute-title" data-t="reasonsLabel"></p>
+        <div class="jar-wrap">
+          <div class="jar" id="jar" aria-hidden="true">
+            <span class="jar-lid"></span><span class="jar-neck"></span>
+            <span class="jar-body"><span class="jar-hearts">💗💕💖💗💘💕💗💖💕💗</span><span class="jar-label">for you</span></span>
+            <span class="jar-slip">💌</span>
+          </div>
+          <p class="reason-paper" id="reasonPaper" aria-live="polite" data-t="reasonsHint"></p>
+          <button class="cute-btn" id="reasonBtn" type="button" data-t="reasonsButton"></button>
+          <span class="cute-count" id="reasonCount" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- NEW: mini bucket list -->
+      <div class="cute bucket" id="bucket">
+        <p class="cute-title" data-t="bucketLabel"></p>
+        <p class="cute-sub" data-t="bucketSub"></p>
+        <ul class="bucket-list" id="bucketList"></ul>
+        <div class="bucket-bar" aria-hidden="true"><div class="bucket-fill" id="bucketFill"></div></div>
+        <p class="bucket-progress" id="bucketProgress" aria-live="polite"></p>
+        <p class="bucket-done" id="bucketDone" data-t="bucketDone" aria-live="polite"></p>
+      </div>
+
+      <!-- NEW: how much I like you slider -->
+      <div class="cute like" id="likeCard">
+        <p class="cute-title" data-t="likeLabel"></p>
+        <div class="like-value" id="likeValue" aria-live="polite">60%</div>
+        <p class="like-caption" id="likeCaption"></p>
+        <div class="like-range-wrap">
+          <input class="like-range" id="likeRange" type="range" min="0" max="100" step="1" value="60" aria-label="How much I like you">
+        </div>
+        <div class="like-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+      </div>
+
+      <p class="message" data-t="message"></p>
+
       <h2 class="question" data-t="question"></h2>
       <div class="buttons" id="buttons">
         <button id="yes" type="button" data-t="yesLabel"></button>
@@ -333,6 +516,21 @@
       <h2 class="yes-title" data-t="yesTitle"></h2>
       <p class="yes-msg" data-t="yesMessage"></p>
       <p class="yes-sign" data-t="yesSignoff"></p>
+      <div class="cert" id="certificate">
+        <p class="cert-kicker" data-t="certKicker"></p>
+        <p class="cert-title" data-t="certTitle"></p>
+        <p class="cert-presented" data-t="certPresented"></p>
+        <p class="cert-name" data-t="herName"></p>
+        <p class="cert-line" data-t="certLine"></p>
+        <div class="cert-row">
+          <div class="cert-seal" aria-hidden="true"><b>♥</b><span data-t="certSeal"></span></div>
+          <div class="cert-meta">
+            <p class="cert-since" id="certSince"></p>
+            <p class="cert-signed" data-t="certSigned"></p>
+          </div>
+        </div>
+        <p class="cert-keep" data-t="certKeep"></p>
+      </div>
     </section>
   </main>
 
@@ -372,6 +570,75 @@ const TEXT = {
   gameRetryLabel: "Try again 💕",
   unlockNote:     "You unlocked it! 💖",
   heartMessages:  ["You're beautiful", "My gorgeous girl", "You make me smile", "Princess 👑", "Can't wait for prom", "My favorite person", "You + me", "Counting down to April", "You light up my day", "So lucky to know you", "Sweet dreams of you", "My heart is yours"],
+
+  // ---- NEW FEATURES (all editable) ----
+  // 1. Countdown to prom. Change this date to the exact prom date: "YYYY-MM-DDTHH:MM:SS"
+  countdownDate:  "2027-04-01T00:00:00",
+  countdownLabel: "Counting down to April & prom ✨",
+  countdownSub:   "Every second brings me closer to finally meeting you in person, princess.",
+  countdownDone:  "It's finally time, gorgeous! 💕",
+  cdDaysLabel:    "Days",
+  cdHoursLabel:   "Hours",
+  cdMinsLabel:    "Mins",
+  cdSecsLabel:    "Secs",
+
+  // 2. Jar of reasons
+  reasonsLabel:   "A jar of reasons I like you 🫙",
+  reasonsHint:    "Reach in and pull out a reason, gorgeous 💕",
+  reasonsButton:  "Pull a reason 💗",
+  reasons: [
+    "The way you smile makes my whole day better, Brooklyn.",
+    "You always know how to make me laugh, even on the hard days.",
+    "Talking to you is the best part of my day, gorgeous.",
+    "You're so easy to be myself around, princess.",
+    "You care about people in a way that's honestly beautiful.",
+    "I love how excited you get about the things you love.",
+    "You make the distance feel smaller every time we talk.",
+    "You're the first person I want to tell good news to.",
+    "You're gorgeous, inside and out.",
+    "You make me want to be a better version of myself.",
+    "Your voice is my favorite sound, princess.",
+    "You're sweet, funny, and completely one of a kind.",
+    "You remember the little things, and that means everything to me.",
+    "Because you're you, Brooklyn. That's more than enough.",
+  ],
+
+  // 3. Bucket list
+  bucketLabel:    "First things we're doing when we meet",
+  bucketSub:      "Tap to check them off, princess 💕",
+  bucketItems: [
+    "Give you the biggest hug for the first time",
+    "Take way too many prom pictures together",
+    "Grab your favorite food & dessert",
+    "Go on a late-night drive with our favorite songs",
+    "Hold your hand like I've been waiting to",
+    "Make up for every mile between us",
+  ],
+  bucketProgress: "{n} / {total} planned 💕",
+  bucketDone:     "All of them, gorgeous. I can't wait for every single one 💕",
+
+  // 4. How much I like you slider
+  likeLabel:      "How much I like you",
+  likeStart:      60,                                   // where the slider starts (0-100)
+  likeBreakAt:    96,                                   // pushing it this far breaks it past 100%
+  likeCaptions: [                                       // shown as the slider goes up
+    [0,   "Slide it up, gorgeous 💕"],
+    [20,  "A little… keep going 💗"],
+    [45,  "More than you think, princess"],
+    [70,  "Way more than that 💖"],
+    [88,  "Almost at the top… 👀"],
+  ],
+  likeBrokenCaption: "Okay it broke… infinity, princess 💕",
+
+  // 5. Official Girlfriend certificate (shown after she taps Yes)
+  certKicker:     "Officially Mine 💕",
+  certTitle:      "Official Girlfriend Certificate",
+  certPresented:  "This certifies that",
+  certLine:       "is officially William's girlfriend, today and always.",
+  certSeal:       "Official",
+  certSince:      "Official since {date}",
+  certSigned:     "Signed, William ♥",
+  certKeep:       "Screenshot this to keep forever, gorgeous 📸",
 };
 /* ============================================================ */
 
@@ -837,6 +1104,190 @@ yesBtn.addEventListener("click", () => {
       }, already ? 0 : 160);
     });
   });
+})();
+</script>
+
+<script>
+/* ---------- NEW: countdown, reason jar, bucket list, like slider, certificate ---------- */
+(function(){
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. live countdown */
+  (function(){
+    const box = document.getElementById("countdown");
+    if (!box) return;
+    const target = new Date(TEXT.countdownDate).getTime();
+    const els = { d: document.getElementById("cdDays"), h: document.getElementById("cdHours"),
+                  m: document.getElementById("cdMins"), s: document.getElementById("cdSecs") };
+    const pad = n => String(n).padStart(2, "0");
+    let lastSec = null, timer = null;
+    function set(el, val){
+      if (el.textContent !== val){
+        el.textContent = val;
+        if (!reduce && lastSec !== null){ el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+      }
+    }
+    function tick(){
+      if (isNaN(target)){ return; }
+      let left = Math.max(0, target - Date.now());
+      const total = Math.floor(left / 1000);
+      const d = Math.floor(total / 86400), h = Math.floor(total % 86400 / 3600),
+            m = Math.floor(total % 3600 / 60), s = total % 60;
+      set(els.d, String(d)); set(els.h, pad(h)); set(els.m, pad(m)); set(els.s, pad(s));
+      lastSec = s;
+      if (left <= 0){ box.classList.add("done"); clearInterval(timer); }
+    }
+    tick();
+    timer = setInterval(tick, 250);
+  })();
+
+  /* 2. jar of reasons (shuffled, no repeats until every reason has been shown) */
+  (function(){
+    const btn = document.getElementById("reasonBtn");
+    if (!btn) return;
+    const jar = document.getElementById("jar");
+    const paper = document.getElementById("reasonPaper");
+    const countEl = document.getElementById("reasonCount");
+    const reasons = (TEXT.reasons || []).slice();
+    let bag = [], last = -1, shown = 0, busy = false;
+    function refill(){
+      bag = reasons.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+      // don't start a new round with the reason she just read
+      if (bag.length > 1 && bag[bag.length - 1] === last){ [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]]; }
+    }
+    btn.addEventListener("click", () => {
+      if (busy || !reasons.length) return;
+      busy = true;
+      if (!bag.length){ refill(); shown = 0; }
+      const i = bag.pop();
+      last = i; shown++;
+      jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
+      paper.classList.add("swap");
+      setTimeout(() => {
+        paper.textContent = reasons[i];
+        paper.classList.remove("swap");
+        paper.classList.add("opened");
+        paper.classList.remove("pop"); void paper.offsetWidth; paper.classList.add("pop");
+        countEl.textContent = shown + " / " + reasons.length;
+        busy = false;
+      }, reduce ? 0 : 220);
+    });
+    countEl.textContent = "0 / " + reasons.length;
+  })();
+
+  /* 3. bucket list */
+  (function(){
+    const list = document.getElementById("bucketList");
+    if (!list) return;
+    const items = TEXT.bucketItems || [];
+    const fill = document.getElementById("bucketFill");
+    const prog = document.getElementById("bucketProgress");
+    const done = document.getElementById("bucketDone");
+    const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    items.forEach((t, i) => {
+      const li = document.createElement("li");
+      li.className = "bucket-item";
+      li.setAttribute("role", "checkbox");
+      li.setAttribute("aria-checked", "false");
+      li.tabIndex = 0;
+      const box = document.createElement("span"); box.className = "bucket-box"; box.innerHTML = check;
+      const txt = document.createElement("span"); txt.className = "bucket-text"; txt.textContent = t;
+      li.appendChild(box); li.appendChild(txt);
+      list.appendChild(li);
+    });
+    function update(){
+      const n = list.querySelectorAll(".bucket-item.checked").length;
+      prog.textContent = (TEXT.bucketProgress || "{n} / {total}").replace("{n}", n).replace("{total}", items.length);
+      fill.style.width = (items.length ? (n / items.length * 100) : 0) + "%";
+      done.classList.toggle("show", items.length > 0 && n === items.length);
+    }
+    function toggle(li){
+      const on = li.classList.toggle("checked");
+      li.setAttribute("aria-checked", on ? "true" : "false");
+      update();
+    }
+    list.addEventListener("click", e => { const li = e.target.closest(".bucket-item"); if (li) toggle(li); });
+    list.addEventListener("keydown", e => {
+      const li = e.target.closest(".bucket-item");
+      if (li && (e.key === " " || e.key === "Enter")){ e.preventDefault(); toggle(li); }
+    });
+    update();
+  })();
+
+  /* 4. how much I like you slider */
+  (function(){
+    const range = document.getElementById("likeRange");
+    if (!range) return;
+    const card = document.getElementById("likeCard");
+    const valEl = document.getElementById("likeValue");
+    const cap = document.getElementById("likeCaption");
+    const breakAt = TEXT.likeBreakAt != null ? TEXT.likeBreakAt : 96;
+    const start = TEXT.likeStart != null ? TEXT.likeStart : 60;
+    range.value = start;
+    let broken = false, breakTimers = [], heartTimer = null;
+    function captionFor(v){
+      let c = "";
+      (TEXT.likeCaptions || []).forEach(p => { if (v >= p[0]) c = p[1]; });
+      return c;
+    }
+    function paint(v){ range.style.setProperty("--p", v + "%"); }
+    function spawnHeart(){
+      const h = document.createElement("span");
+      h.className = "like-heart";
+      h.setAttribute("aria-hidden", "true");
+      h.textContent = ["💗","💖","💕","✨","💘"][Math.floor(Math.random() * 5)];
+      h.style.left = (10 + Math.random() * 80) + "%";
+      h.style.fontSize = (14 + Math.random() * 12) + "px";
+      h.style.setProperty("--dx", (Math.random() * 40 - 20) + "px");
+      h.style.setProperty("--r", (Math.random() * 60 - 30) + "deg");
+      card.appendChild(h);
+      setTimeout(() => h.remove(), 1900);
+    }
+    function normal(v){
+      breakTimers.forEach(clearTimeout); breakTimers = [];
+      clearInterval(heartTimer); heartTimer = null;
+      broken = false;
+      card.classList.remove("broken");
+      valEl.textContent = v + "%";
+      cap.textContent = captionFor(v);
+    }
+    function breakIt(){
+      if (broken) return;
+      broken = true;
+      card.classList.add("broken");
+      const steps = [["250%", 0], ["1,000%", 450], ["∞%", 900]];
+      steps.forEach(([t, delay]) => breakTimers.push(setTimeout(() => {
+        if (!broken) return;
+        valEl.textContent = t;
+        if (!reduce){ valEl.animate([{transform:"scale(1.35)"},{transform:"scale(1)"}], {duration:380, easing:"ease-out"}); }
+        if (t === "∞%") cap.textContent = TEXT.likeBrokenCaption;
+        for (let k = 0; k < (reduce ? 0 : 5); k++) spawnHeart();
+      }, reduce ? 0 : delay)));
+      if (!reduce) heartTimer = setInterval(spawnHeart, 420);
+    }
+    function onInput(){
+      const v = Number(range.value);
+      paint(v);
+      if (v >= breakAt){ breakIt(); return; }
+      // once broken, sliding back down below the top returns it to normal
+      if (broken && v >= breakAt - 8) return;
+      normal(v);
+    }
+    range.addEventListener("input", onInput);
+    paint(start);
+    normal(start);
+  })();
+
+  /* 5. certificate date, filled in the moment she taps Yes */
+  const yes = document.getElementById("yes");
+  const since = document.getElementById("certSince");
+  if (yes && since){
+    yes.addEventListener("click", () => {
+      const d = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      since.textContent = (TEXT.certSince || "Official since {date}").replace("{date}", d);
+    }, true);
+  }
 })();
 </script>
 </body>
